@@ -9,6 +9,7 @@ from docx.shared import Emu
 from docx.table import _Cell
 from fastapi import APIRouter, Query, Response
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field
 from sqlalchemy.exc import NoResultFound
 
 from src.dependendies.auth import VerifiedDep, VerifiedDepWithUserID
@@ -18,6 +19,11 @@ from src.schemas import FillUserProfile, UserStatus, ViewUser
 from src.schemas.auth import VerificationSource
 
 router = APIRouter(tags=["Users"])
+
+
+class SyncTelegramAliasRequest(BaseModel):
+    telegram_id: int
+    username: str = Field(min_length=1)
 
 
 # docx
@@ -136,6 +142,17 @@ async def get_user_id(
         raise ForbiddenException()
     res = await user_repository.get_user_id(telegram_id=telegram_id, email=email, alias=alias)
     return res
+
+
+@router.post("/users/sync_telegram_alias")
+async def sync_telegram_alias(
+    data: SyncTelegramAliasRequest,
+    verified: VerifiedDep,
+) -> int | None:
+    if verified.source != VerificationSource.BOT or verified.telegram_id is not None:
+        raise ForbiddenException()
+
+    return await user_repository.sync_telegram_alias(data.telegram_id, data.username)
 
 
 @router.get("/users/get_user")
