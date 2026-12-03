@@ -51,6 +51,14 @@ class InNoHassleMusicRoomAPI:
             if response.status_code == 200:
                 return response.json()
 
+    async def sync_telegram_alias(self, telegram_id: int, username: str) -> int | None:
+        body = {"telegram_id": telegram_id, "username": username}
+
+        async with self._create_client() as client:
+            response = await client.post("/users/sync_telegram_alias", json=body)
+            response.raise_for_status()
+            return response.json()
+
     async def get_me(self, telegram_id: int) -> ViewUser | None:
         async with self._create_client(telegram_id=telegram_id) as client:
             response = await client.get("/users/me")
