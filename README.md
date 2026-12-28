@@ -1,4 +1,7 @@
-# InNoHassle Music room
+> [!WARNING]
+> Moved to https://github.com/one-zero-eight/monorepo
+
+# ~~Music room~~
 
 [![GitHub Actions pre-commit](https://img.shields.io/github/actions/workflow/status/one-zero-eight/InNoHassle-MusicRoom/pre-commit.yaml?label=pre-commit)](https://github.com/one-zero-eight/InNoHassle-MusicRoom/actions)
 
